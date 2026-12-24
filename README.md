@@ -8,7 +8,7 @@
 
 **Zero-browser web intelligence API** built for AI agents, RAG pipelines, SEO automation, and B2B lead enrichment. Verified ~84–378 ms latency on `example.com` without spinning up headless Chromium.
 
-👉 **[Get your free RapidAPI key (50 req/mo free)](https://rapidapi.com/dzuy09/api/sitepulse-ai)** · **[View Pricing](https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing)**
+👉 **[Get your free RapidAPI key (50 req/mo free)](https://rapidapi.com/dzuy09/api/sitepulse-ai)** · **[Live Interactive Demo](https://dzuy09.github.io/sitepulse-ai-kit/)** · **[View Pricing](https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing)**
 
 ---
 

@@ -1,7 +1,10 @@
 {
   "product": "SitePulse AI API",
+  "start_date": "2026-12-24",
   "rapidapi_url": "https://rapidapi.com/dzuy09/api/sitepulse-ai",
   "pricing_url": "https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing",
+  "github_url": "https://github.com/dzuy09/sitepulse-ai-kit",
+  "demo_url": "https://dzuy09.github.io/sitepulse-ai-kit/",
   "north_star_goal": "First paying subscriber (Pro $19/mo or Ultra $49/mo) within 15 days",
   "kpis": {
     "free_basic_signups_target": 40,
@@ -15,14 +18,14 @@
       "milestone": "Publish GitHub repo and smoke-test all 5 verified endpoints",
       "channel": "GitHub",
       "kpi_focus": "repo_live",
-      "status": "pending"
+      "status": "done"
     },
     {
       "day": 2,
       "milestone": "Deploy demo/index.html to GitHub Pages and link from README & RapidAPI",
       "channel": "Web Demo",
       "kpi_focus": "demo_live",
-      "status": "pending"
+      "status": "done"
     },
     {
       "day": 3,
