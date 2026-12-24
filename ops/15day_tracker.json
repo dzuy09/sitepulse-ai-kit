@@ -1,0 +1,119 @@
+{
+  "product": "SitePulse AI API",
+  "rapidapi_url": "https://rapidapi.com/dzuy09/api/sitepulse-ai",
+  "pricing_url": "https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing",
+  "north_star_goal": "First paying subscriber (Pro $19/mo or Ultra $49/mo) within 15 days",
+  "kpis": {
+    "free_basic_signups_target": 40,
+    "active_api_callers_target": 20,
+    "paid_subscribers_target": 1,
+    "target_mrr_usd": 19
+  },
+  "days": [
+    {
+      "day": 1,
+      "milestone": "Publish GitHub repo and smoke-test all 5 verified endpoints",
+      "channel": "GitHub",
+      "kpi_focus": "repo_live",
+      "status": "pending"
+    },
+    {
+      "day": 2,
+      "milestone": "Deploy demo/index.html to GitHub Pages and link from README & RapidAPI",
+      "channel": "Web Demo",
+      "kpi_focus": "demo_live",
+      "status": "pending"
+    },
+    {
+      "day": 3,
+      "milestone": "Publish Dev.to & Hashnode Article 1 (RAG URL-to-Markdown)",
+      "channel": "Dev.to / Hashnode",
+      "kpi_focus": "free_signups",
+      "status": "pending"
+    },
+    {
+      "day": 4,
+      "milestone": "Post MCP server + RAG Markdown guide on r/LocalLLaMA",
+      "channel": "r/LocalLLaMA",
+      "kpi_focus": "free_signups",
+      "status": "pending"
+    },
+    {
+      "day": 5,
+      "milestone": "Publish Dev.to & Hashnode Article 2 (n8n SEO + Lead Enrichment)",
+      "channel": "Dev.to / Hashnode",
+      "kpi_focus": "active_callers",
+      "status": "pending"
+    },
+    {
+      "day": 6,
+      "milestone": "Post importable n8n workflow on r/n8n and n8n community forum",
+      "channel": "r/n8n",
+      "kpi_focus": "active_callers",
+      "status": "pending"
+    },
+    {
+      "day": 7,
+      "milestone": "Launch Show HN + X/Twitter thread and engage all comments",
+      "channel": "Hacker News / X",
+      "kpi_focus": "free_signups",
+      "status": "pending"
+    },
+    {
+      "day": 8,
+      "milestone": "Post automated 0-100 SEO audit workflow on r/SEO",
+      "channel": "r/SEO",
+      "kpi_focus": "active_callers",
+      "status": "pending"
+    },
+    {
+      "day": 9,
+      "milestone": "Audit RapidAPI error logs, latency, and endpoint usage",
+      "channel": "RapidAPI Analytics",
+      "kpi_focus": "reliability",
+      "status": "pending"
+    },
+    {
+      "day": 10,
+      "milestone": "Outreach to 10 AI/SEO builders needing lightweight extraction/enrichment",
+      "channel": "X / GitHub",
+      "kpi_focus": "paid_pipeline",
+      "status": "pending"
+    },
+    {
+      "day": 11,
+      "milestone": "Ship top community-requested kit improvement",
+      "channel": "GitHub",
+      "kpi_focus": "retention",
+      "status": "pending"
+    },
+    {
+      "day": 12,
+      "milestone": "Share short walkthrough clip of demo + n8n batch flow on X & LinkedIn",
+      "channel": "X / LinkedIn",
+      "kpi_focus": "paid_conversion",
+      "status": "pending"
+    },
+    {
+      "day": 13,
+      "milestone": "Follow up with high-usage Basic callers approaching 50 req/mo quota",
+      "channel": "Direct / RapidAPI",
+      "kpi_focus": "paid_subscribers",
+      "status": "pending"
+    },
+    {
+      "day": 14,
+      "milestone": "Submit MCP server to awesome-mcp-servers & AI tool directories",
+      "channel": "Directories",
+      "kpi_focus": "organic_traffic",
+      "status": "pending"
+    },
+    {
+      "day": 15,
+      "milestone": "Review 15-day KPI funnel and double down on highest-converting channel",
+      "channel": "Ops Review",
+      "kpi_focus": "mrr_review",
+      "status": "pending"
+    }
+  ]
+}
