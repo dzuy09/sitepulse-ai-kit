@@ -70,6 +70,10 @@ node examples/node_quickstart.mjs
 - **Interactive Web Playground:** Single-file browser demo in [demo/index.html](./demo/index.html) (BYO RapidAPI key, client-side only).
 - **Growth & Launch Playbook:** Technical articles and 15-day launch assets in [marketing/](./marketing/community_launch_posts.md) and [ops/15day_tracker.json](./ops/15day_tracker.json).
 
+### MCP Server Directory (Glama)
+
+Explore MCP servers and test tools online with [MCP Inspector on Glama](https://glama.ai/mcp/inspector) or browse the [Glama MCP Servers directory](https://glama.ai/mcp/servers) (`dzuy09/sitepulse-ai-kit`).
+
 ---
 
 ## Pricing Plans
