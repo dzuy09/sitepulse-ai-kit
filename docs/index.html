@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitePulse AI API — Live Interactive Playground</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192235;
+      --border: #263248;
+      --text: #eef2f7;
+      --muted: #98a6bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --ok: #10b981;
+      --err: #ef4444;
+      --code-bg: #090d14;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #059669;
+      --err: #dc2626;
+      --code-bg: #0f172a;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .hero {
+      padding: 36px 0 28px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 12px 0 6px;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      resize: vertical;
+      min-height: 112px;
+    }
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .pill.ok { color: var(--ok); border-color: rgba(16, 185, 129, 0.4); }
+    .pill.err { color: var(--err); border-color: rgba(239, 68, 68, 0.4); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow: auto;
+      max-height: 460px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .pricing {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .pricing { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .pricing { grid-template-columns: 1fr; }
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .plan.featured { border-color: var(--accent); }
+    .plan h3 { margin: 0 0 4px; font-size: 1rem; }
+    .plan .price { font-size: 1.45rem; font-weight: 700; margin: 4px 0 8px; }
+    .plan p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span>SitePulse AI API</span>
+        <span class="badge">Zero-Browser · ~84–378 ms</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" type="button">Light Mode</button>
+        <a class="btn" href="https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+        <a class="btn btn-primary" href="https://rapidapi.com/dzuy09/api/sitepulse-ai" target="_blank" rel="noopener noreferrer">Get Free Key</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Web Intelligence Without Headless Browsers</h1>
+      <p>
+        Turn any URL into clean RAG-ready Markdown, run a 0–100 Technical SEO Audit, or enrich B2B leads and tech stacks in one fast API call via RapidAPI.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://rapidapi.com/dzuy09/api/sitepulse-ai" target="_blank" rel="noopener noreferrer">Start Free (50 req/mo)</a>
+        <a class="btn" href="https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing" target="_blank" rel="noopener noreferrer">Upgrade to Pro ($19/mo)</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Live API Request Builder</h2>
+
+        <label for="apiKey">RapidAPI Key (memory-only, never stored)</label>
+        <input id="apiKey" type="password" placeholder="Paste your X-RapidAPI-Key..." autocomplete="off" />
+        <div class="note">Sent directly from your browser to <code>sitepulse-ai.p.rapidapi.com</code>.</div>
+
+        <label for="endpoint">Endpoint</label>
+        <select id="endpoint">
+          <option value="POST:/v1/extract/markdown">POST /v1/extract/markdown — URL-to-Markdown</option>
+          <option value="POST:/v1/seo/audit">POST /v1/seo/audit — 0–100 Technical SEO Audit</option>
+          <option value="POST:/v1/leads/enrich">POST /v1/leads/enrich — B2B Lead &amp; Tech Stack</option>
+          <option value="POST:/v1/batch/analyze">POST /v1/batch/analyze — Batch URL Analysis</option>
+          <option value="GET:/v1/health">GET /v1/health — Health Check</option>
+        </select>
+
+        <label for="targetUrl">Target URL</label>
+        <input id="targetUrl" type="url" value="https://example.com" placeholder="https://example.com" />
+
+        <label for="payload">JSON Body</label>
+        <textarea id="payload"></textarea>
+
+        <div class="row-actions">
+          <button id="runBtn" class="btn btn-primary" type="button">Send Request</button>
+          <button id="resetBtn" class="btn" type="button">Reset Payload</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="status-bar">
+          <span id="statusPill" class="pill">Ready</span>
+          <span id="latencyText">Latency: —</span>
+        </div>
+        <div class="tabs">
+          <button id="tabJson" class="tab active" type="button">Formatted JSON</button>
+          <button id="tabMarkdown" class="tab" type="button">Markdown Preview</button>
+        </div>
+        <pre id="output">Choose an endpoint, enter your free RapidAPI key, and click "Send Request".</pre>
+      </div>
+    </section>
+
+    <section class="pricing" aria-label="Pricing tiers">
+      <div class="plan">
+        <h3>Basic</h3>
+        <div class="price">$0/mo</div>
+        <p>50 req/mo · 1,000 req/hr</p>
+      </div>
+      <div class="plan featured">
+        <h3>Pro</h3>
+        <div class="price">$19/mo</div>
+        <p>3,000 req/mo · 60 req/min</p>
+      </div>
+      <div class="plan">
+        <h3>Ultra</h3>
+        <div class="price">$49/mo</div>
+        <p>15,000 req/mo · 120 req/min</p>
+      </div>
+      <div class="plan">
+        <h3>Mega</h3>
+        <div class="price">$99/mo</div>
+        <p>50,000 req/mo · 300 req/min</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BASE_URL = "https://sitepulse-ai.p.rapidapi.com";
+    const RAPIDAPI_HOST = "sitepulse-ai.p.rapidapi.com";
+
+    const apiKeyEl = document.getElementById("apiKey");
+    const endpointEl = document.getElementById("endpoint");
+    const targetUrlEl = document.getElementById("targetUrl");
+    const payloadEl = document.getElementById("payload");
+    const runBtn = document.getElementById("runBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const statusPill = document.getElementById("statusPill");
+    const latencyText = document.getElementById("latencyText");
+    const outputEl = document.getElementById("output");
+    const tabJson = document.getElementById("tabJson");
+    const tabMarkdown = document.getElementById("tabMarkdown");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let lastData = null;
+    let activeTab = "json";
+
+    function buildDefaultPayload(ep, url) {
+      const cleanUrl = url.trim() || "https://example.com";
+      switch (ep) {
+        case "POST:/v1/extract/markdown":
+          return { url: cleanUrl, use_cache: true, include_chrome: false, max_chars: 10000 };
+        case "POST:/v1/seo/audit":
+        case "POST:/v1/leads/enrich":
+          return { url: cleanUrl, use_cache: true };
+        case "POST:/v1/batch/analyze":
+          return { urls: [cleanUrl], use_cache: true, max_markdown_chars: 5000 };
+        default:
+          return null;
+      }
+    }
+
+    function syncPayload() {
+      const ep = endpointEl.value;
+      const body = buildDefaultPayload(ep, targetUrlEl.value);
+      if (body === null) {
+        payloadEl.value = "";
+        payloadEl.disabled = true;
+      } else {
+        payloadEl.disabled = false;
+        payloadEl.value = JSON.stringify(body, null, 2);
+      }
+    }
+
+    function renderOutput() {
+      if (lastData === null) return;
+      if (activeTab === "markdown") {
+        const md = lastData.markdown || lastData.content || (lastData.results && lastData.results[0] && lastData.results[0].markdown);
+        outputEl.textContent = md ? String(md) : "No markdown field in this response. Switch to Formatted JSON.";
+      } else {
+        outputEl.textContent = typeof lastData === "string" ? lastData : JSON.stringify(lastData, null, 2);
+      }
+    }
+
+    endpointEl.addEventListener("change", syncPayload);
+    targetUrlEl.addEventListener("input", syncPayload);
+    resetBtn.addEventListener("click", syncPayload);
+
+    tabJson.addEventListener("click", () => {
+      activeTab = "json";
+      tabJson.classList.add("active");
+      tabMarkdown.classList.remove("active");
+      renderOutput();
+    });
+
+    tabMarkdown.addEventListener("click", () => {
+      activeTab = "markdown";
+      tabMarkdown.classList.add("active");
+      tabJson.classList.remove("active");
+      renderOutput();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeToggle.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    });
+
+    runBtn.addEventListener("click", async () => {
+      const key = apiKeyEl.value.trim();
+      if (!key) {
+        statusPill.className = "pill err";
+        statusPill.textContent = "Missing Key";
+        outputEl.textContent = "Enter your RapidAPI key first (free Basic tier available at https://rapidapi.com/dzuy09/api/sitepulse-ai).";
+        return;
+      }
+
+      const [method, path] = endpointEl.value.split(":");
+      const headers = {
+        "Accept": "application/json",
+        "X-RapidAPI-Key": key,
+        "X-RapidAPI-Host": RAPIDAPI_HOST,
+      };
+      const init = { method, headers };
+
+      if (method === "POST") {
+        try {
+          JSON.parse(payloadEl.value);
+        } catch (err) {
+          statusPill.className = "pill err";
+          statusPill.textContent = "Invalid JSON";
+          outputEl.textContent = "Payload error: " + err.message;
+          return;
+        }
+        headers["Content-Type"] = "application/json";
+        init.body = payloadEl.value;
+      }
+
+      runBtn.disabled = true;
+      statusPill.className = "pill";
+      statusPill.textContent = "Running...";
+      latencyText.textContent = "Latency: ...";
+
+      const started = performance.now();
+      try {
+        const res = await fetch(`${BASE_URL}${path}`, init);
+        const elapsed = Math.round(performance.now() - started);
+        latencyText.textContent = `Latency: ${elapsed} ms`;
+        const text = await res.text();
+        try {
+          lastData = JSON.parse(text);
+        } catch {
+          lastData = text;
+        }
+        statusPill.className = res.ok ? "pill ok" : "pill err";
+        statusPill.textContent = `HTTP ${res.status}`;
+        renderOutput();
+      } catch (err) {
+        statusPill.className = "pill err";
+        statusPill.textContent = "Network Error";
+        outputEl.textContent = String(err);
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    syncPayload();
+  </script>
+</body>
+</html>
