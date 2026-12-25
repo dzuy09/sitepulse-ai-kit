@@ -8,7 +8,11 @@
   "devto_article_1_url": "https://dev.to/dzuy09/build-a-fast-rag-url-ingestion-pipeline-without-headless-browsers-2cf2",
   "hashnode_article_1_url": "https://dzuy09.hashnode.dev/build-a-fast-rag-url-ingestion-pipeline-without-headless-browsers",
   "awesome_mcp_pr_url": "https://github.com/punkpeye/awesome-mcp-servers/pull/24675",
+  "glama_mcp_url": "https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit",
   "x_launch_thread_url": "https://x.com/dzuy09/status/2136036143930261868",
+  "devto_article_2_url": "https://dev.to/dzuy09/automate-technical-seo-audits-and-b2b-lead-enrichment-in-n8n-with-one-api-call-2b2e",
+  "hashnode_article_2_url": "https://dzuy09.hashnode.dev/automate-technical-seo-audits-and-b2b-lead-enrichment-in-n8n-with-one-api-call",
+  "x_article_2_url": "https://x.com/dzuy09/status/2136311478290678132",
   "north_star_goal": "First paying subscriber (Pro $19/mo or Ultra $49/mo) within 15 days",
   "kpis": {
     "free_basic_signups_target": 40,
@@ -50,7 +54,7 @@
       "milestone": "Publish Dev.to & Hashnode Article 2 (n8n SEO + Lead Enrichment)",
       "channel": "Dev.to / Hashnode",
       "kpi_focus": "active_callers",
-      "status": "pending"
+      "status": "done"
     },
     {
       "day": 6,
