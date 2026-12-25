@@ -5,6 +5,7 @@
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](./examples/python_rag_quickstart.py)
 [![Node 18+](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](./examples/node_quickstart.mjs)
 [![MCP Ready](https://img.shields.io/badge/MCP-Stdio%20Server-purple.svg)](./mcp-server/README.md)
+[![dzuy09/sitepulse-ai-kit MCP server](https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit/badges/score.svg)](https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit)
 
 **Zero-browser web intelligence API** built for AI agents, RAG pipelines, SEO automation, and B2B lead enrichment. Verified ~84–378 ms latency on `example.com` without spinning up headless Chromium.
 
@@ -72,7 +73,9 @@ node examples/node_quickstart.mjs
 
 ### MCP Server Directory (Glama)
 
-Explore MCP servers and test tools online with [MCP Inspector on Glama](https://glama.ai/mcp/inspector) or browse the [Glama MCP Servers directory](https://glama.ai/mcp/servers) (`dzuy09/sitepulse-ai-kit`).
+[![dzuy09/sitepulse-ai-kit MCP server](https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit/badges/score.svg)](https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit)
+
+Browse the [SitePulse AI MCP Server listing on Glama](https://glama.ai/mcp/servers/dzuy09/sitepulse-ai-kit) to inspect its tools and quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
