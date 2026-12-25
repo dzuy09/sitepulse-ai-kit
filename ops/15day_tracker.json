@@ -13,6 +13,7 @@
   "devto_article_2_url": "https://dev.to/dzuy09/automate-technical-seo-audits-and-b2b-lead-enrichment-in-n8n-with-one-api-call-2b2e",
   "hashnode_article_2_url": "https://dzuy09.hashnode.dev/automate-technical-seo-audits-and-b2b-lead-enrichment-in-n8n-with-one-api-call",
   "x_article_2_url": "https://x.com/dzuy09/status/2136311478290678132",
+  "n8n_community_post": "enqueued_pending_approval_id_24320 (https://community.n8n.io)",
   "north_star_goal": "First paying subscriber (Pro $19/mo or Ultra $49/mo) within 15 days",
   "kpis": {
     "free_basic_signups_target": 40,
@@ -61,7 +62,7 @@
       "milestone": "Post importable n8n workflow on r/n8n and n8n community forum",
       "channel": "r/n8n",
       "kpi_focus": "active_callers",
-      "status": "pending"
+      "status": "done"
     },
     {
       "day": 7,
