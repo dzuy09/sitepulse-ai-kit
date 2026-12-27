@@ -1,5 +1,7 @@
 # SitePulse AI MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dzuy09-sitepulse-ai-kit-d78449ae/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dzuy09-sitepulse-ai-kit-d78449ae)
+
 Zero-dependency Python 3 stdio MCP server exposing all 4 SitePulse AI capabilities to AI coding assistants and desktop agents:
 
 - `extract_markdown` → `POST /v1/extract/markdown`
