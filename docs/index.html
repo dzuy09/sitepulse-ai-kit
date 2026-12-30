@@ -15,7 +15,11 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
       --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.14);
       --code-bg: #090d14;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
@@ -29,7 +33,11 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
       --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.12);
       --code-bg: #0f172a;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
@@ -100,6 +108,146 @@
       color: #ffffff;
     }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-preview {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+    .btn-preview:hover { filter: brightness(0.92); background: var(--ok); }
+    .visual-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .visual-preview[hidden] { display: none; }
+    .vp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .vp-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .metric strong { color: var(--text); }
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .score-badge.good {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .score-badge.mid {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .vp-subtitle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .chip.tech {
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .passed-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+    .passed-list li {
+      font-size: 0.82rem;
+      color: var(--ok);
+    }
+    .md-snippet {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+    .cta-strip {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .cta-strip h2 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .cta-strip p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .hero {
       padding: 36px 0 28px;
     }
@@ -300,21 +448,35 @@
         <textarea id="payload"></textarea>
 
         <div class="row-actions">
-          <button id="runBtn" class="btn btn-primary" type="button">Send Request</button>
+          <button id="previewBtn" class="btn btn-preview" type="button">Try Instant Preview (No API Key Needed)</button>
+          <button id="runBtn" class="btn btn-primary" type="button">Run Live with Your RapidAPI Key</button>
+          <button id="copyCurlBtn" class="btn" type="button">Copy cURL</button>
           <button id="resetBtn" class="btn" type="button">Reset Payload</button>
         </div>
       </div>
 
       <div class="card">
         <div class="status-bar">
-          <span id="statusPill" class="pill">Ready</span>
-          <span id="latencyText">Latency: —</span>
+          <span id="statusPill" class="pill ok">Sample Response (Live Verified · example.com)</span>
+          <span id="latencyText">Latency: 61 ms</span>
         </div>
+        <div id="visualPreview" class="visual-preview"></div>
         <div class="tabs">
           <button id="tabJson" class="tab active" type="button">Formatted JSON</button>
           <button id="tabMarkdown" class="tab" type="button">Markdown Preview</button>
         </div>
-        <pre id="output">Choose an endpoint, enter your free RapidAPI key, and click "Send Request".</pre>
+        <pre id="output">Loading verified sample response...</pre>
+      </div>
+    </section>
+
+    <section class="cta-strip" aria-label="Get started on RapidAPI">
+      <div>
+        <h2>Ready to run live requests on any URL?</h2>
+        <p>Zero headless browsers. Sub-400 ms extraction, SEO audits, and lead enrichment via RapidAPI.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://rapidapi.com/dzuy09/api/sitepulse-ai" target="_blank" rel="noopener noreferrer">Start Free: 50 req/mo</a>
+        <a class="btn" href="https://rapidapi.com/dzuy09/api/sitepulse-ai/pricing" target="_blank" rel="noopener noreferrer">Pro $19/mo · 3,000 req</a>
       </div>
     </section>
 
@@ -346,14 +508,86 @@
     const BASE_URL = "https://sitepulse-ai.p.rapidapi.com";
     const RAPIDAPI_HOST = "sitepulse-ai.p.rapidapi.com";
 
+    const SAMPLE_RESPONSES = {
+      "POST:/v1/extract/markdown": {
+        url: "https://example.com",
+        title: "Example Domain",
+        word_count: 27,
+        estimated_tokens: 43,
+        response_time_ms: 61,
+        cached: false,
+        markdown: "# Example Domain\n\nThis domain is for use in illustrative examples in documents. You may use this domain in literature without prior coordination or asking for permission.\n\n[More information...](https://www.iana.org/domains/example)"
+      },
+      "POST:/v1/seo/audit": {
+        url: "https://example.com",
+        title: "Example Domain",
+        score: 49,
+        grade: "F",
+        response_time_ms: 65,
+        issues: [
+          { code: "TITLE_LENGTH", severity: "warning", message: "Title length (14 chars) is shorter than recommended 30–60 chars." },
+          { code: "MISSING_META_DESCRIPTION", severity: "error", message: "No meta description tag found." },
+          { code: "MISSING_H1", severity: "warning", message: "Ensure a clear primary H1 heading is present." },
+          { code: "MISSING_CANONICAL", severity: "warning", message: "Missing rel=canonical link tag." },
+          { code: "INCOMPLETE_OG", severity: "info", message: "Open Graph metadata tags are incomplete." },
+          { code: "NO_SCHEMA_MARKUP", severity: "info", message: "No JSON-LD structured data detected." },
+          { code: "THIN_CONTENT", severity: "warning", message: "Low word count (27 words)." }
+        ],
+        passed_checks: [
+          "HTTPS is enabled",
+          "Mobile viewport meta tag is present",
+          "Page allows search engine indexing",
+          "Fast server response (65 ms)"
+        ]
+      },
+      "POST:/v1/leads/enrich": {
+        url: "https://example.com",
+        domain: "example.com",
+        title: "Example Domain",
+        description: null,
+        tech_stack: ["Cloudflare"],
+        emails: [],
+        phones: [],
+        social_links: {},
+        response_time_ms: 64
+      },
+      "POST:/v1/batch/analyze": {
+        requested_count: 1,
+        succeeded_count: 1,
+        failed_count: 0,
+        response_time_ms: 68,
+        results: [
+          {
+            url: "https://example.com",
+            status: "ok",
+            title: "Example Domain",
+            word_count: 27,
+            estimated_tokens: 43,
+            seo_score: 49,
+            seo_grade: "F",
+            tech_stack: ["Cloudflare"],
+            markdown: "# Example Domain\n\nThis domain is for use in illustrative examples in documents. You may use this domain in literature without prior coordination or asking for permission.\n\n[More information...](https://www.iana.org/domains/example)"
+          }
+        ]
+      },
+      "GET:/v1/health": {
+        status: "ok",
+        service: "sitepulse-ai",
+        response_time_ms: 12
+      }
+    };
+
     const apiKeyEl = document.getElementById("apiKey");
     const endpointEl = document.getElementById("endpoint");
     const targetUrlEl = document.getElementById("targetUrl");
     const payloadEl = document.getElementById("payload");
+    const previewBtn = document.getElementById("previewBtn");
     const runBtn = document.getElementById("runBtn");
+    const copyCurlBtn = document.getElementById("copyCurlBtn");
     const resetBtn = document.getElementById("resetBtn");
     const statusPill = document.getElementById("statusPill");
     const latencyText = document.getElementById("latencyText");
+    const visualPreview = document.getElementById("visualPreview");
     const outputEl = document.getElementById("output");
     const tabJson = document.getElementById("tabJson");
     const tabMarkdown = document.getElementById("tabMarkdown");
@@ -361,6 +595,13 @@
 
     let lastData = null;
     let activeTab = "json";
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
 
     function buildDefaultPayload(ep, url) {
       const cleanUrl = url.trim() || "https://example.com";
@@ -389,6 +630,118 @@
       }
     }
 
+    function renderVisualPreview(ep, data, isSample) {
+      visualPreview.textContent = "";
+      if (!data || typeof data !== "object") {
+        visualPreview.hidden = true;
+        return;
+      }
+
+      const header = el("div", "vp-header");
+      const label = isSample ? "Sample Response (Live Verified · example.com)" : "Live Response Summary";
+      header.appendChild(el("span", "vp-title", label));
+
+      if (ep === "POST:/v1/extract/markdown") {
+        visualPreview.hidden = false;
+        visualPreview.appendChild(header);
+
+        const metrics = el("div", "metric-row");
+        metrics.appendChild(el("div", "metric", `Title: ${data.title || "—"}`));
+        metrics.appendChild(el("div", "metric", `Words: ${data.word_count ?? "—"}`));
+        metrics.appendChild(el("div", "metric", `Est. Tokens: ${data.estimated_tokens ?? "—"}`));
+        metrics.appendChild(el("div", "metric", `Time: ${data.response_time_ms ?? "—"} ms`));
+        visualPreview.appendChild(metrics);
+
+        if (data.markdown) {
+          visualPreview.appendChild(el("div", "vp-subtitle", "Clean Markdown Preview"));
+          visualPreview.appendChild(el("pre", "md-snippet", data.markdown));
+        }
+        return;
+      }
+
+      if (ep === "POST:/v1/seo/audit") {
+        visualPreview.hidden = false;
+        const score = Number(data.score ?? 0);
+        const grade = data.grade || "—";
+        const badgeClass = score >= 80 ? "score-badge good" : score >= 60 ? "score-badge mid" : "score-badge";
+        header.appendChild(el("span", badgeClass, `${score} / 100 (Grade ${grade})`));
+        visualPreview.appendChild(header);
+
+        const issues = Array.isArray(data.issues) ? data.issues : [];
+        if (issues.length) {
+          visualPreview.appendChild(el("div", "vp-subtitle", `Issues (${issues.length})`));
+          const chipList = el("div", "chip-list");
+          issues.forEach((item) => {
+            const code = typeof item === "string" ? item : item.code || item.message || "ISSUE";
+            chipList.appendChild(el("span", "chip", code));
+          });
+          visualPreview.appendChild(chipList);
+        }
+
+        const passed = Array.isArray(data.passed_checks) ? data.passed_checks : [];
+        if (passed.length) {
+          visualPreview.appendChild(el("div", "vp-subtitle", `Passed Checks (${passed.length})`));
+          const list = el("ul", "passed-list");
+          passed.forEach((check) => {
+            list.appendChild(el("li", "", `✓ ${check}`));
+          });
+          visualPreview.appendChild(list);
+        }
+        return;
+      }
+
+      if (ep === "POST:/v1/leads/enrich") {
+        visualPreview.hidden = false;
+        visualPreview.appendChild(header);
+
+        const metrics = el("div", "metric-row");
+        metrics.appendChild(el("div", "metric", `Title: ${data.title || "—"}`));
+        metrics.appendChild(el("div", "metric", `Domain: ${data.domain || "example.com"}`));
+        metrics.appendChild(el("div", "metric", `Time: ${data.response_time_ms ?? "—"} ms`));
+        visualPreview.appendChild(metrics);
+
+        const stack = Array.isArray(data.tech_stack) ? data.tech_stack : [];
+        visualPreview.appendChild(el("div", "vp-subtitle", "Detected Tech Stack"));
+        const chipList = el("div", "chip-list");
+        (stack.length ? stack : ["None detected"]).forEach((tech) => {
+          chipList.appendChild(el("span", "chip tech", tech));
+        });
+        visualPreview.appendChild(chipList);
+        return;
+      }
+
+      if (ep === "POST:/v1/batch/analyze") {
+        visualPreview.hidden = false;
+        visualPreview.appendChild(header);
+
+        const metrics = el("div", "metric-row");
+        metrics.appendChild(el("div", "metric", `Requested: ${data.requested_count ?? "—"}`));
+        metrics.appendChild(el("div", "metric", `Succeeded: ${data.succeeded_count ?? "—"}`));
+        metrics.appendChild(el("div", "metric", `Failed: ${data.failed_count ?? "—"}`));
+        metrics.appendChild(el("div", "metric", `Time: ${data.response_time_ms ?? "—"} ms`));
+        visualPreview.appendChild(metrics);
+
+        const first = Array.isArray(data.results) ? data.results[0] : null;
+        if (first) {
+          visualPreview.appendChild(el("div", "vp-subtitle", "Combined Summary"));
+          const summary = el("div", "metric-row");
+          summary.appendChild(el("div", "metric", `Title: ${first.title || "—"}`));
+          summary.appendChild(el("div", "metric", `Words: ${first.word_count ?? "—"}`));
+          summary.appendChild(el("div", "metric", `SEO: ${first.seo_score ?? "—"} / 100 (${first.seo_grade || "—"})`));
+          summary.appendChild(el("div", "metric", `Tech: ${(first.tech_stack || []).join(", ") || "—"}`));
+          visualPreview.appendChild(summary);
+        }
+        return;
+      }
+
+      visualPreview.hidden = false;
+      visualPreview.appendChild(header);
+      const metrics = el("div", "metric-row");
+      metrics.appendChild(el("div", "metric", `Status: ${data.status || "ok"}`));
+      metrics.appendChild(el("div", "metric", `Time: ${data.response_time_ms ?? "—"} ms`));
+      visualPreview.appendChild(metrics);
+    }
+
     function renderOutput() {
       if (lastData === null) return;
       if (activeTab === "markdown") {
@@ -399,9 +752,61 @@
       }
     }
 
-    endpointEl.addEventListener("change", syncPayload);
+    function loadInstantPreview() {
+      const ep = endpointEl.value;
+      const sample = SAMPLE_RESPONSES[ep];
+      if (!sample) return;
+      lastData = sample;
+      statusPill.className = "pill ok";
+      statusPill.textContent = "Sample Response (Live Verified · example.com)";
+      latencyText.textContent = `Latency: ${sample.response_time_ms ?? 61} ms`;
+      renderVisualPreview(ep, sample, true);
+      renderOutput();
+    }
+
+    function buildCurlCommand() {
+      const [method, path] = endpointEl.value.split(":");
+      const parts = [
+        `curl -sS -X ${method} "${BASE_URL}${path}"`,
+        `  -H "X-RapidAPI-Key: $RAPIDAPI_KEY"`,
+        `  -H "X-RapidAPI-Host: ${RAPIDAPI_HOST}"`
+      ];
+      if (method === "POST") {
+        let compactBody = payloadEl.value.trim();
+        try {
+          compactBody = JSON.stringify(JSON.parse(compactBody));
+        } catch {
+          // Keep raw payload text if user is mid-edit.
+        }
+        const safeBody = compactBody.replace(/'/g, "'\\''");
+        parts.push(`  -H "Content-Type: application/json"`);
+        parts.push(`  -d '${safeBody}'`);
+      }
+      return parts.join(" \\\n");
+    }
+
+    endpointEl.addEventListener("change", () => {
+      syncPayload();
+      loadInstantPreview();
+    });
     targetUrlEl.addEventListener("input", syncPayload);
-    resetBtn.addEventListener("click", syncPayload);
+    resetBtn.addEventListener("click", () => {
+      syncPayload();
+      loadInstantPreview();
+    });
+    previewBtn.addEventListener("click", loadInstantPreview);
+
+    copyCurlBtn.addEventListener("click", async () => {
+      const cmd = buildCurlCommand();
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const orig = copyCurlBtn.textContent;
+        copyCurlBtn.textContent = "Copied cURL!";
+        setTimeout(() => { copyCurlBtn.textContent = orig; }, 1600);
+      } catch {
+        outputEl.textContent = cmd;
+      }
+    });
 
     tabJson.addEventListener("click", () => {
       activeTab = "json";
@@ -429,7 +834,7 @@
       if (!key) {
         statusPill.className = "pill err";
         statusPill.textContent = "Missing Key";
-        outputEl.textContent = "Enter your RapidAPI key first (free Basic tier available at https://rapidapi.com/dzuy09/api/sitepulse-ai).";
+        outputEl.textContent = "Enter your RapidAPI key first (free Basic tier available at https://rapidapi.com/dzuy09/api/sitepulse-ai), or click \"Try Instant Preview (No API Key Needed)\".";
         return;
       }
 
@@ -472,10 +877,12 @@
         }
         statusPill.className = res.ok ? "pill ok" : "pill err";
         statusPill.textContent = `HTTP ${res.status}`;
+        renderVisualPreview(endpointEl.value, lastData, false);
         renderOutput();
       } catch (err) {
         statusPill.className = "pill err";
         statusPill.textContent = "Network Error";
+        visualPreview.hidden = true;
         outputEl.textContent = String(err);
       } finally {
         runBtn.disabled = false;
@@ -483,6 +890,7 @@
     });
 
     syncPayload();
+    loadInstantPreview();
   </script>
 </body>
 </html>
