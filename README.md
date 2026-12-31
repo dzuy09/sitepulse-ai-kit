@@ -69,6 +69,7 @@ node examples/node_quickstart.mjs
 - **CSV Batch SEO & Lead Enrichment CLI:** Zero-dependency Python tool in [examples/csv_batch_seo_leads.py](./examples/csv_batch_seo_leads.py) to audit domains from CSV and export SEO scores, issues, emails, and tech stacks via `POST /v1/batch/analyze`.
 - **MCP Server (Claude Desktop / Cursor / Antigravity):** Zero-dependency Python stdio server in [mcp-server/](./mcp-server/README.md) exposing `extract_markdown`, `seo_audit`, `enrich_leads`, and `batch_analyze`.
 - **n8n Automation Workflow:** Importable JSON workflow in [n8n/](./n8n/README.md) calling `POST /v1/batch/analyze`.
+- **n8n Google Sheets Enrichment Template:** Ready-to-import 5-node **Google Sheets → SitePulse AI → Google Sheets** workflow in [n8n/sitepulse_google_sheets_seo_leads.json](./n8n/sitepulse_google_sheets_seo_leads.json) to enrich domains with SEO scores, issues, emails, and tech stacks.
 - **Interactive Web Playground:** Single-file browser demo in [demo/index.html](./demo/index.html) (BYO RapidAPI key, client-side only).
 - **Growth & Launch Playbook:** Technical articles and 15-day launch assets in [marketing/](./marketing/community_launch_posts.md) and [ops/15day_tracker.json](./ops/15day_tracker.json).
 

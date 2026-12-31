@@ -1,0 +1,255 @@
+{
+  "name": "SitePulse AI \u2014 Google Sheets SEO & Lead Enrichment",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c8d2b220-2222-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "c8d2b220-2222-4000-8000-000000000002",
+      "name": "Google Sheets \u2014 Read Domains",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sitepulse-ai.p.rapidapi.com/v1/batch/analyze",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "sitepulse-ai.p.rapidapi.com"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: [$json.url], use_cache: true, max_markdown_chars: 2000 }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "c8d2b220-2222-4000-8000-000000000003",
+      "name": "HTTP Request \u2014 SitePulse Batch Analyze",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const joinItems = (val, limit = null) => {\n  if (!val) return \"\";\n  if (typeof val === \"string\") return val.trim();\n  if (!Array.isArray(val)) return String(val);\n  const out = [];\n  for (const entry of val) {\n    if (entry && typeof entry === \"object\") {\n      const txt = entry.message || entry.title || entry.name || entry.issue || entry.code || JSON.stringify(entry);\n      out.push(String(txt).trim());\n    } else if (entry !== null && entry !== undefined) {\n      out.push(String(entry).trim());\n    }\n    if (limit !== null && out.length >= limit) break;\n  }\n  return out.filter(Boolean).join(\"; \");\n};\n\nconst rows = [];\nfor (const inputItem of $input.all()) {\n  const payload = inputItem.json;\n  const results = Array.isArray(payload?.results)\n    ? payload.results\n    : Array.isArray(payload)\n    ? payload\n    : [payload];\n\n  for (const item of results) {\n    const seo = item?.seo && typeof item.seo === \"object\" ? item.seo : {};\n    const leads = (item?.leads && typeof item.leads === \"object\" ? item.leads : null)\n      || (item?.lead && typeof item.lead === \"object\" ? item.lead : null)\n      || (item?.enrichment && typeof item.enrichment === \"object\" ? item.enrichment : {});\n    const meta = item?.metadata && typeof item.metadata === \"object\" ? item.metadata : {};\n    const rawIssues = seo.issues ?? item?.issues ?? [];\n\n    rows.push({\n      json: {\n        url: item?.url || \"\",\n        title: item?.title || meta.title || seo.title || leads.company_name || \"\",\n        seo_score: seo.score ?? item?.seo_score ?? \"\",\n        seo_grade: seo.grade || item?.seo_grade || \"\",\n        issues_count: seo.issues_count ?? item?.issues_count ?? (Array.isArray(rawIssues) ? rawIssues.length : 0),\n        top_issues: joinItems(rawIssues, 3),\n        emails: joinItems(leads.emails || leads.contact_emails || item?.emails || []),\n        tech_stack: joinItems(leads.tech_stack || leads.technologies || item?.tech_stack || item?.technologies || [])\n      }\n    });\n  }\n}\nreturn rows;"
+      },
+      "id": "c8d2b220-2222-4000-8000-000000000004",
+      "name": "Code \u2014 Flatten SEO & Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "url": "={{ $json.url }}",
+            "title": "={{ $json.title }}",
+            "seo_score": "={{ $json.seo_score }}",
+            "seo_grade": "={{ $json.seo_grade }}",
+            "issues_count": "={{ $json.issues_count }}",
+            "top_issues": "={{ $json.top_issues }}",
+            "emails": "={{ $json.emails }}",
+            "tech_stack": "={{ $json.tech_stack }}"
+          },
+          "matchingColumns": [
+            "url"
+          ],
+          "schema": [
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "seo_score",
+              "displayName": "seo_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "seo_grade",
+              "displayName": "seo_grade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "issues_count",
+              "displayName": "issues_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "top_issues",
+              "displayName": "top_issues",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "emails",
+              "displayName": "emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "tech_stack",
+              "displayName": "tech_stack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c8d2b220-2222-4000-8000-000000000005",
+      "name": "Google Sheets \u2014 Write Results",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1240,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets \u2014 Read Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets \u2014 Read Domains": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request \u2014 SitePulse Batch Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request \u2014 SitePulse Batch Analyze": {
+      "main": [
+        [
+          {
+            "node": "Code \u2014 Flatten SEO & Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code \u2014 Flatten SEO & Leads": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets \u2014 Write Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

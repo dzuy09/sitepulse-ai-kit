@@ -2,6 +2,11 @@
 
 Import [sitepulse_rag_seo_leads_workflow.json](./sitepulse_rag_seo_leads_workflow.json) into n8n to run **URL-to-Markdown + Technical SEO Audit + B2B Lead Enrichment** in a single `POST /v1/batch/analyze` request.
 
+## Available Templates
+
+- **[sitepulse_rag_seo_leads_workflow.json](./sitepulse_rag_seo_leads_workflow.json):** Minimal 3-node workflow for quick URL batch analysis (`Manual Trigger → Set Target URLs → SitePulse Batch Analyze`).
+- **[sitepulse_google_sheets_seo_leads.json](./sitepulse_google_sheets_seo_leads.json):** End-to-end 5-node **Google Sheets → SitePulse AI → Google Sheets** template that reads a `url` column, enriches SEO scores, issues, emails, and tech stacks, and writes results back to your sheet.
+
 ## Setup Steps
 
 1. **Get an API key:** Subscribe to the free Basic plan ($0/mo, 50 req/mo) on [RapidAPI](https://rapidapi.com/dzuy09/api/sitepulse-ai).
